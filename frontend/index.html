@@ -1,17 +1,49 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Supprimez le fond de vos photos en un clic — gratuit et instantané." />
-    <title>BG Remover - Supprimez les fonds d'image</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- Icône dynamique : URL d'une icône BG Remover / Image editing -->
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/1375/1375106.png" />
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1375/1375106.png" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Supprimez le fond de vos photos en un clic — gratuit et instantané." />
+  <meta name="theme-color" content="#6C3FC5" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Titre dynamique récupéré via script -->
+  <title>Chargement...</title>
+
+  <script>
+    // Récupération dynamique du nom et de l'icône depuis une API/URL distante
+    fetch("https://api.jsonbin.io/v3/qs/bgremover-config", {
+      method: "GET",
+      headers: { "Content-Type": "application/json" }
+    })
+    .then(res => res.json())
+    .then(data => {
+      // Met à jour le titre de l'onglet
+      document.title = data.appName || "BG Remover ✂️";
+
+      // Met à jour l'icône si fournie par l'API
+      if (data.iconUrl) {
+        const link = document.querySelector("link[rel='icon']");
+        if (link) link.href = data.iconUrl;
+      }
+    })
+    .catch(() => {
+      // Valeurs par défaut en cas d'échec
+      document.title = "BG Remover ✂️";
+      console.warn("Config distante indisponible, valeurs par défaut utilisées.");
+    });
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
 </html>
